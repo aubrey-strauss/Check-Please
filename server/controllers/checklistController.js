@@ -16,5 +16,14 @@ const createChecklist = async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 };
+// GET /api/checklists
+const getChecklists = async (req, res) => {
+  try {
+    const checklists = await Checklist.find();
+    res.json(checklists);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
-module.exports = { createChecklist };
+module.exports = { createChecklist, getChecklists };
