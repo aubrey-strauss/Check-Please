@@ -2,6 +2,7 @@
 require("dotenv").config();
 const express = require("express");
 const routes = require("./routes"); // NEW
+const db = require("./config/connection"); // NEW
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -17,4 +18,7 @@ app.get("/api/test", (req, res) => {
 
 app.use(routes); // NEW: must come after the test route and before listen
 
-app.listen(PORT, () => console.log(`Now listening on localhost:${PORT}`));
+db.once("open", () => {
+  // run this one time, when the connection opens
+  app.listen(PORT, () => console.log(`Now listening on localhost:${PORT}`));
+});
