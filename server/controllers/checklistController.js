@@ -25,5 +25,52 @@ const getChecklists = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+// GET /api/checklists/:id
+const getChecklistById = async (req, res) => {
+  try {
+    const checklist = await Checklist.findById(req.params.id);
+    if (!checklist) {
+      return res.status(404).json({ message: "Checklist not found" });
+    }
+    res.json(checklist);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+// PUT /api/checklists/:id
+const updateChecklist = async (req, res) => {
+  try {
+    const { name, description, shiftType, area, date } = req.body;
+    const checklist = await Checklist.findByIdAndUpdate(
+      req.params.id,
+      { name, description, shiftType, area, date },
+      { new: true, runValidators: true },
+    );
+    if (!checklist) {
+      return res.status(404).json({ message: "Checklist not found" });
+    }
+    res.json(checklist);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+// DELETE /api/checklists/:id
+const deleteChecklist = async (req, res) => {
+  try {
+    const checklist = await Checklist.findByIdAndDelete(req.params.id);
+    if (!checklist) {
+      return res.status(404).json({ message: "Checklist not found" });
+    }
+    res.json({ message: "Checklist deleted successfully" });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
 
-module.exports = { createChecklist, getChecklists };
+module.exports = {
+  createChecklist,
+  getChecklists,
+  getChecklistById,
+  updateChecklist,
+  deleteChecklist,
+};
