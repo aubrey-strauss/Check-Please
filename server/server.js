@@ -1,6 +1,7 @@
 // recycled from TaskMaster server.js file
 require("dotenv").config();
 const express = require("express");
+const routes = require("./routes"); // NEW
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -13,5 +14,7 @@ app.use(express.json());
 app.get("/api/test", (req, res) => {
   res.json({ message: "Check, Please! API is running" });
 });
+
+app.use(routes); // NEW: must come after the test route and before listen
 
 app.listen(PORT, () => console.log(`Now listening on localhost:${PORT}`));
