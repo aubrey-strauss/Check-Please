@@ -1,0 +1,17 @@
+// recycled from TaskMaster server.js file
+require("dotenv").config();
+const express = require("express");
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+
+// read JSON and form data sent in requests
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+// NEW: a test route to make sure our server is working
+app.get("/api/test", (req, res) => {
+  res.json({ message: "Check, Please! API is running" });
+});
+
+app.listen(PORT, () => console.log(`Now listening on localhost:${PORT}`));
