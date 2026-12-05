@@ -1,8 +1,20 @@
+// Recycled from checklistRoutes.js: Router, import controllers, one line per route
+// New: { mergeParams: true } lets this router read :checklistId from the parent path
 const router = require("express").Router({ mergeParams: true });
-const { createTask, getTasks } = require("../../controllers/taskController");
+const {
+  createTask,
+  getTasks,
+  updateTask,
+  deleteTask,
+} = require("../../controllers/taskController");
 
 // /api/checklists/:checklistId/tasks
 router.post("/", createTask);
 router.get("/", getTasks);
+
+// /api/checklists/:checklistId/tasks/:taskId
+// Recycled from checklistRoutes.js: put and delete on "/:id", renamed to :taskId
+router.put("/:taskId", updateTask);
+router.delete("/:taskId", deleteTask);
 
 module.exports = router;
