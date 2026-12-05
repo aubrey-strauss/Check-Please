@@ -25,6 +25,12 @@ const checklistSchema = new Schema(
       default: Date.now,
       required: true,
     },
+    // New: links each checklist to the user who made it
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
   },
   { timestamps: true },
 );
