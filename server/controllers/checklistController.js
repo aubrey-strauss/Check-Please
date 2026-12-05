@@ -11,7 +11,7 @@ const createChecklist = async (req, res) => {
       area,
       date,
       owner: req.user._id, // New: the logged-in user from authMiddleware
-      // owner comes from the token, not the body, so nobody can create a checklist for someone else
+      //
     });
     res.status(201).json(newChecklist);
   } catch (err) {
@@ -21,7 +21,7 @@ const createChecklist = async (req, res) => {
 // GET /api/checklists
 const getChecklists = async (req, res) => {
   try {
-    const checklists = await Checklist.find();
+    const checklists = await Checklist.find({ owner: req.user._id }); // New: filter by owner
     res.json(checklists);
   } catch (err) {
     res.status(500).json({ message: err.message });
