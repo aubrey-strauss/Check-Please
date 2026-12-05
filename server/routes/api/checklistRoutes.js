@@ -1,4 +1,8 @@
 const router = require("express").Router();
+// Recycled from TaskMaster: every route below needs a valid token
+const { authMiddleware } = require("../../middleware/auth");
+router.use(authMiddleware);
+
 const {
   createChecklist,
   getChecklists,
