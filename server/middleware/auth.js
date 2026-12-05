@@ -28,6 +28,9 @@ function authMiddleware(req, res, next) {
     req.user = data;
   } catch {
     return res.status(401).json({ message: "Invalid token." });
-    next(); // checks passed, go on to the route
   }
+
+  next(); // checks passed, go on to the route
 }
+
+module.exports = { signToken, authMiddleware };
