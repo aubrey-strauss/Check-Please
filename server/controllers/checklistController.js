@@ -10,6 +10,8 @@ const createChecklist = async (req, res) => {
       shiftType,
       area,
       date,
+      owner: req.user._id, // New: the logged-in user from authMiddleware
+      // owner comes from the token, not the body, so nobody can create a checklist for someone else
     });
     res.status(201).json(newChecklist);
   } catch (err) {
