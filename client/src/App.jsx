@@ -1,10 +1,10 @@
 // New: App is now the route map. It replaced the Vite starter page
 // (dynamic-routing still has the Vite starter in its App.jsx, so this part is new)
 // Routes picks ONE Route whose path matches the URL and shows its element
-// Recycled from dynamic-routing: react-router-dom is the same package used in main.jsx
+// Referred to dynamic-routing: react-router-dom is the same package used in main.jsx
 // New: Navigate sends the user to another URL
 import { Routes, Route, Navigate } from "react-router-dom";
-// Recycled from dynamic-routing: one file per page inside pages/
+// Referred to dynamic-routing: one file per page inside pages/
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -18,7 +18,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<Dashboard />} />
-      {/* Recycled idea from the server: :id is a route parameter, like req.params */}
+      {/* Referred to the server: :id is a route parameter, like req.params */}
       <Route path="/checklists/:id" element={<ChecklistPage />} />
     </Routes>
   );
