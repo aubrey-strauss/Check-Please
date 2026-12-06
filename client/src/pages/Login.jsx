@@ -13,12 +13,14 @@ export default function Login() {
   const [error, setError] = useState(null);
   const { login } = useAuth();
   const navigate = useNavigate();
+
   // Referred to character-counter TextInput: e.target.value is what was typed
   // New: [e.target.name] updates only the input that changed (email or password)
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
-    // Referred to recipe-discovery useFetch: try / catch / finally with loading and error
   }
+
+  // Referred to recipe-discovery useFetch: try / catch / finally with loading and error
   async function handleSubmit(e) {
     e.preventDefault(); // stop the page from reloading
     setLoading(true);
@@ -36,6 +38,7 @@ export default function Login() {
       setLoading(false);
     }
   }
+
   return (
     // Referred to character-counter TextInput: value + onChange on each input
     <form onSubmit={handleSubmit}>
@@ -58,9 +61,9 @@ export default function Login() {
       />
       {/* Referred to recipe-discovery ErrorMessage: show the error if there is one */}
       {error && <p className="error">{error}</p>}
-      {/* the two inputs go here, Part 3b */}
       {/* New: disable the button while waiting so it can't be clicked twice */}
       <button disabled={loading}>{loading ? "Logging in..." : "Log in"}</button>
+      {/* Referred to dynamic-routing NavBar: Link changes page without reloading */}
       <p>
         No account? <Link to="/register">Sign up</Link>
       </p>
