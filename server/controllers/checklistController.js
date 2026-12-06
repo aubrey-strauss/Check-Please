@@ -46,16 +46,21 @@ const getChecklistById = async (req, res) => {
 // PUT /api/checklists/:id
 const updateChecklist = async (req, res) => {
   try {
+    // New: find it and check the owner before updating
+    const checklist = await Checklist.findById(req.params.id);
+    if (!checklist) {
+      return res.status(404).json({ message: "Checklist not found" });
+    }
+    if (String(checklist.owner) !== req.user._id) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
     const { name, description, shiftType, area, date } = req.body;
-    const checklist = await Checklist.findByIdAndUpdate(
+    const updated = await Checklist.findByIdAndUpdate(
       req.params.id,
       { name, description, shiftType, area, date },
       { new: true, runValidators: true },
     );
-    if (!checklist) {
-      return res.status(404).json({ message: "Checklist not found" });
-    }
-    res.json(checklist);
+    res.json(updated);
   } catch (err) {
     res.status(400).json({ message: err.message });
   }
