@@ -17,7 +17,12 @@ export default function Dashboard() {
     await apiFetch("/checklists", { method: "POST", body: form, token });
     reload();
   }
-
+  // New: ask first, DELETE on the API, then refetch the list
+  async function handleDelete(id) {
+    if (!window.confirm("Delete this checklist?")) return;
+    await apiFetch(`/checklists/${id}`, { method: "DELETE", token });
+    reload();
+  }
   console.log("checklists data:", data); // TEMP: see what the API sent back
   if (loading) return <Spinner message="Loading checklists..." />;
   if (error) return <ErrorMessage message={error} />;
@@ -38,7 +43,7 @@ export default function Dashboard() {
           <li key={c._id}>
             {/* backticks make a template literal: /checklists/ plus this checklist's id */}
             <Link to={`/checklists/${c._id}`}>{c.name}</Link> ({c.shiftType},{" "}
-            {c.area})
+            {c.area})<button onClick={() => handleDelete(c._id)}>Delete</button>
           </li>
         ))}
       </ul>
