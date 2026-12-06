@@ -3,10 +3,21 @@ import { Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch.js";
 import Spinner from "../components/Spinner.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+import ChecklistForm from "../components/ChecklistForm.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { apiFetch } from "../utils/api.js";
 
 export default function Dashboard() {
   // GET /api/checklists returns only MY checklists (owner filter on the server)
-  const { data, loading, error } = useFetch("/checklists");
+  const { data, loading, error, reload } = useFetch("/checklists");
+  const { token } = useAuth(); // Referred to Login.jsx: same hook
+
+  // New: POST the form to the API, then refetch the list
+  async function handleCreate(form) {
+    await apiFetch("/checklists", { method: "POST", body: form, token });
+    reload();
+  }
+
   console.log("checklists data:", data); // TEMP: see what the API sent back
   if (loading) return <Spinner message="Loading checklists..." />;
   if (error) return <ErrorMessage message={error} />;
@@ -15,6 +26,8 @@ export default function Dashboard() {
   return (
     <section>
       <h1>My checklists</h1>
+      {/* New: same form component, this page hands it the create function */}
+      <ChecklistForm onSave={handleCreate} />
       {/* New: empty state when there are no checklists yet */}
       {checklists.length === 0 && (
         <p>No checklists yet. Create your first one!</p>
