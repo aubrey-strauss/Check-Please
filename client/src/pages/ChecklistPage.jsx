@@ -1,5 +1,22 @@
-// Referred to dynamic-routing pages/Home.jsx: a page is a function that returns JSX
-// New: placeholder page, the real content comes in later steps
+// Referred to recipe-discovery CategoryPage: useParams + useFetch + Spinner / ErrorMessage
+import { useParams } from "react-router-dom";
+import useFetch from "../hooks/useFetch.js";
+import Spinner from "../components/Spinner.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+
 export default function ChecklistPage() {
-  return <h1>Checklist</h1>;
+  const { id } = useParams(); // the :id from the URL /checklists/:id
+  const { data: checklist, loading, error } = useFetch(`/checklists/${id}`); //data: checklist renames data to checklist
+  if (loading) return <Spinner message="Loading checklist..." />;
+  if (error) return <ErrorMessage message={error} />;
+
+  return (
+    <section>
+      <h1>{checklist.name}</h1>
+      <p>
+        {checklist.shiftType} / {checklist.area}
+      </p>
+      {checklist.description && <p>{checklist.description}</p>}
+    </section>
+  );
 }
