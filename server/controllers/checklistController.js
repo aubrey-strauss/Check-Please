@@ -34,6 +34,10 @@ const getChecklistById = async (req, res) => {
     if (!checklist) {
       return res.status(404).json({ message: "Checklist not found" });
     }
+    // New: only the owner may see it
+    if (String(checklist.owner) !== req.user._id) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
     res.json(checklist);
   } catch (err) {
     res.status(400).json({ message: err.message });
