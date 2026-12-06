@@ -1,6 +1,9 @@
 // Recycled from checklistRoutes.js: Router, import controllers, one line per route
 // New: { mergeParams: true } lets this router read :checklistId from the parent path
 const router = require("express").Router({ mergeParams: true });
+// Recycled from TaskMaster: every route below needs a valid token
+const { authMiddleware } = require("../../middleware/auth");
+router.use(authMiddleware);
 const {
   createTask,
   getTasks,
