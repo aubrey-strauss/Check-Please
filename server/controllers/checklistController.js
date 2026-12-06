@@ -68,10 +68,15 @@ const updateChecklist = async (req, res) => {
 // DELETE /api/checklists/:id
 const deleteChecklist = async (req, res) => {
   try {
-    const checklist = await Checklist.findByIdAndDelete(req.params.id);
+    // New: find it and check the owner before deleting
+    const checklist = await Checklist.findById(req.params.id);
     if (!checklist) {
       return res.status(404).json({ message: "Checklist not found" });
     }
+    if (String(checklist.owner) !== req.user._id) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
+    await Checklist.findByIdAndDelete(req.params.id);
     res.json({ message: "Checklist deleted successfully" });
   } catch (err) {
     res.status(400).json({ message: err.message });
