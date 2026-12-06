@@ -9,6 +9,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import ChecklistPage from "./pages/ChecklistPage";
+// New: guard for pages that need a login
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   return (
@@ -17,9 +19,23 @@ export default function App() {
       <Route path="/" element={<Navigate to="/dashboard" />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      {/* Referred to the server: :id is a route parameter, like req.params */}
-      <Route path="/checklists/:id" element={<ChecklistPage />} />
+      {/* New: wrapped in ProtectedRoute, logged-out users go to /login */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/checklists/:id"
+        element={
+          <ProtectedRoute>
+            <ChecklistPage />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
