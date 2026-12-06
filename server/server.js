@@ -3,11 +3,14 @@ require("dotenv").config();
 const express = require("express");
 const routes = require("./routes"); // NEW
 const db = require("./config/connection"); // NEW
+const cors = require("cors"); // New: lets the React app call this API
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 // read JSON and form data sent in requests
+// New: only allow requests from my React app
+app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
