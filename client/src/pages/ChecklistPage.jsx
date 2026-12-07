@@ -39,8 +39,30 @@ export default function ChecklistPage() {
     if (!byStation[station]) byStation[station] = []; // first task here? start an empty list
     byStation[station].push(task);
   }
-  console.log("tasks by station:", byStation); // TEMP: see the groups
+  {
+    /* New: empty state when this checklist has no tasks yet */
+  }
+  {
+    tasks?.length === 0 && <p>No tasks yet.</p>;
+  }
 
+  {
+    /* New: one block per station, then that station's tasks */
+  }
+  {
+    Object.entries(byStation).map(([station, stationTasks]) => (
+      <div key={station}>
+        <h2>{station}</h2>
+        <ul>
+          {stationTasks.map((t) => (
+            <li key={t._id}>
+              {t.title} ({t.status})
+            </li>
+          ))}
+        </ul>
+      </div>
+    ));
+  }
   // New: editing ? show the form : show the details (a ternary)
   return (
     <section>
