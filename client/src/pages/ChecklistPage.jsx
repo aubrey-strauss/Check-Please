@@ -40,6 +40,15 @@ export default function ChecklistPage() {
     });
     reloadTasks();
   }
+  // New: send the whole task back eith new status, then refresh the tasks
+  async function handleStatus(task, status) {
+    await apiFetch(`/checklists/${id}/tasks/${task._id}`, {
+      method: "PUT",
+      body: { ...task, status },
+      token,
+    });
+    reloadTasks();
+  }
   if (loading) return <Spinner message="Loading checklist..." />;
   if (error) return <ErrorMessage message={error} />;
   // New: sort tasks into groups, like { "Wait station": [task, task], "Bar": [task] }
@@ -81,7 +90,16 @@ export default function ChecklistPage() {
           <ul>
             {stationTasks.map((t) => (
               <li key={t._id}>
-                {t.title} ({t.status})
+                {t.title}
+                {/* Referred to ChecklistForm selects: options match the Task enum */}
+                <select
+                  value={t.status}
+                  onChange={(e) => handleStatus(t, e.target.value)}
+                >
+                  <option>To Do</option>
+                  <option>In Progress</option>
+                  <option>Done</option>
+                </select>
               </li>
             ))}
           </ul>
