@@ -16,8 +16,30 @@ export default function ChecklistPage() {
     error,
     reload,
   } = useFetch(`/checklists/${id}`); //data: checklist renames data to checklist
+  // New: a second useFetch for this checklist's tasks (the nested route)
+  const { data: tasks, reload: reloadTasks } = useFetch(
+    `/checklists/${id}/tasks`,
+  );
   const { token } = useAuth();
   const [editing, setEditing] = useState(false); // New: show the form or the details
+
+  // New: PUT the changes, close the form, refetch this checklist
+  async function handleUpdate(form) {
+    await apiFetch(`/checklists/${id}`, { method: "PUT", body: form, token });
+    setEditing(false);
+    reload();
+  }
+
+  if (loading) return <Spinner message="Loading checklist..." />;
+  if (error) return <ErrorMessage message={error} />;
+  // New: sort tasks into groups, like { "Wait station": [task, task], "Bar": [task] }
+  const byStation = {};
+  for (const task of tasks ?? []) {
+    const station = task.station || "No station"; // tasks without a station still show
+    if (!byStation[station]) byStation[station] = []; // first task here? start an empty list
+    byStation[station].push(task);
+  }
+  console.log("tasks by station:", byStation); // TEMP: see the groups
 
   // New: editing ? show the form : show the details (a ternary)
   return (
