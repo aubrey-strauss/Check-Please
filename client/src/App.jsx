@@ -11,31 +11,36 @@ import Dashboard from "./pages/Dashboard";
 import ChecklistPage from "./pages/ChecklistPage";
 // New: guard for pages that need a login
 import ProtectedRoute from "./components/ProtectedRoute";
+// Referred to dynamic-routing: NavBar sits above the routes
+import NavBar from "./components/NavBar";
 
 export default function App() {
   return (
-    <Routes>
-      {/* New: "/" has no page of its own, so send it to dashboard */}
-      <Route path="/" element={<Navigate to="/dashboard" />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      {/* New: wrapped in ProtectedRoute, logged-out users go to /login */}
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/checklists/:id"
-        element={
-          <ProtectedRoute>
-            <ChecklistPage />
-          </ProtectedRoute>
-        }
-      />
-    </Routes>
+    <>
+      <NavBar />
+      <Routes>
+        {/* New: "/" has no page of its own, so send it to dashboard */}
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        {/* New: wrapped in ProtectedRoute, logged-out users go to /login */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/checklists/:id"
+          element={
+            <ProtectedRoute>
+              <ChecklistPage />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </>
   );
 }
