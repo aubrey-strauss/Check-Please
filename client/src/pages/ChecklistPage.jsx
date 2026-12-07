@@ -23,6 +23,7 @@ export default function ChecklistPage() {
   );
   const { token } = useAuth();
   const [editing, setEditing] = useState(false); // New: show the form or the details
+  const [editingTaskId, setEditingTaskId] = useState(null); // New: which task shows its form
 
   // New: PUT the changes, close the form, refetch this checklist
   async function handleUpdate(form) {
@@ -47,6 +48,25 @@ export default function ChecklistPage() {
       body: { ...task, status },
       token,
     });
+    reloadTasks();
+  }
+  // Referred to Dashboard handleDelete: confirm, DELETE, then refetch
+  async function handleDeleteTask(taskId) {
+    if (!window.confirm("Delete this task?")) return;
+    await apiFetch(`/checklists/${id}/tasks/${taskId}`, {
+      method: "DELETE",
+      token,
+    });
+    reloadTasks();
+  }
+  // Referred to handleUpdate: PUT, close the form, refetch
+  async function handleEditTask(form) {
+    await apiFetch(`/checklists/${id}/tasks/${form._id}`, {
+      method: "PUT",
+      body: form,
+      token,
+    });
+    setEditingTaskId(null);
     reloadTasks();
   }
   if (loading) return <Spinner message="Loading checklist..." />;
@@ -90,16 +110,32 @@ export default function ChecklistPage() {
           <ul>
             {stationTasks.map((t) => (
               <li key={t._id}>
-                {t.title}
-                {/* Referred to ChecklistForm selects: options match the Task enum */}
-                <select
-                  value={t.status}
-                  onChange={(e) => handleStatus(t, e.target.value)}
-                >
-                  <option>To Do</option>
-                  <option>In Progress</option>
-                  <option>Done</option>
-                </select>
+                {/* New: this task's form if it's the one being edited, else its normal row */}
+                {editingTaskId === t._id ? (
+                  <TaskForm
+                    initial={t}
+                    onSave={handleEditTask}
+                    buttonText="Save task"
+                  />
+                ) : (
+                  <>
+                    {t.title}
+                    <select
+                      value={t.status}
+                      onChange={(e) => handleStatus(t, e.target.value)}
+                    >
+                      <option>To Do</option>
+                      <option>In Progress</option>
+                      <option>Done</option>
+                    </select>
+                    <button onClick={() => setEditingTaskId(t._id)}>
+                      Edit
+                    </button>
+                    <button onClick={() => handleDeleteTask(t._id)}>
+                      Delete
+                    </button>
+                  </>
+                )}
               </li>
             ))}
           </ul>
