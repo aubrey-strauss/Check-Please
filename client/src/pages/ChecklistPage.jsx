@@ -7,6 +7,7 @@ import { useState } from "react";
 import ChecklistForm from "../components/ChecklistForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { apiFetch } from "../utils/api.js";
+import TaskForm from "../components/TaskForm.jsx";
 
 export default function ChecklistPage() {
   const { id } = useParams(); // the :id from the URL /checklists/:id
@@ -29,7 +30,16 @@ export default function ChecklistPage() {
     setEditing(false);
     reload();
   }
-
+  // Referred to Dashboard handleCreate: POST, then refetch
+  // New: the nested route puts the task inside THIS checklist
+  async function handleAddTask(form) {
+    await apiFetch(`/checklists/${id}/tasks`, {
+      method: "POST",
+      body: form,
+      token,
+    });
+    reloadTasks();
+  }
   if (loading) return <Spinner message="Loading checklist..." />;
   if (error) return <ErrorMessage message={error} />;
   // New: sort tasks into groups, like { "Wait station": [task, task], "Bar": [task] }
@@ -39,31 +49,6 @@ export default function ChecklistPage() {
     if (!byStation[station]) byStation[station] = []; // first task here? start an empty list
     byStation[station].push(task);
   }
-  {
-    /* New: empty state when this checklist has no tasks yet */
-  }
-  {
-    tasks?.length === 0 && <p>No tasks yet.</p>;
-  }
-
-  {
-    /* New: one block per station, then that station's tasks */
-  }
-  {
-    Object.entries(byStation).map(([station, stationTasks]) => (
-      <div key={station}>
-        <h2>{station}</h2>
-        <ul>
-          {stationTasks.map((t) => (
-            <li key={t._id}>
-              {t.title} ({t.status})
-            </li>
-          ))}
-        </ul>
-      </div>
-    ));
-  }
-  // New: editing ? show the form : show the details (a ternary)
   return (
     <section>
       {editing ? (
@@ -82,6 +67,26 @@ export default function ChecklistPage() {
           <button onClick={() => setEditing(true)}>Edit</button>
         </>
       )}
+
+      <h2>Add a task</h2>
+      <TaskForm onSave={handleAddTask} />
+
+      {/* New: empty state when this checklist has no tasks yet */}
+      {tasks?.length === 0 && <p>No tasks yet.</p>}
+
+      {/* New: one block per station, then that station's tasks */}
+      {Object.entries(byStation).map(([station, stationTasks]) => (
+        <div key={station}>
+          <h2>{station}</h2>
+          <ul>
+            {stationTasks.map((t) => (
+              <li key={t._id}>
+                {t.title} ({t.status})
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
