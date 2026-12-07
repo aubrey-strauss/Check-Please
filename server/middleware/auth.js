@@ -2,7 +2,7 @@
 const jwt = require("jsonwebtoken");
 
 const secret = process.env.JWT_SECRET;
-const expiration = "2h";
+const expiration = "7d";
 
 // Recycled from TaskMaster: make a token holding the user's basic info
 function signToken({ username, email, _id }) {

@@ -12,7 +12,8 @@ Work time on Check, Please!, in Eastern time. A session starts with my first mes
 | Sat Dec 5 | 5:35 PM | 6:44 PM   | 69      | Steps 3.1 to 3.4: User model (bcrypt), JWT signToken/authMiddleware, register and login, owner on checklists, protected routes |
 | Sat Dec 5 | 6:54 PM | 7:42 PM   | 48      | Steps 3.5 and 3.6: ownership checks (403) on checklists and tasks, second-user test, Phase 3 done |
 | Sun Dec 6 | 12:11 PM | 1:47 PM   | 96      | Phase 4 steps 4.1 to 4.6: Vite client, CORS, React Router pages, AuthContext, API helper, login form; README endpoints; recycled/referred comments |
-| Sun Dec 6 | 2:19 PM | (running) |         | Phase 4 login form |
+| Sun Dec 6 | 2:19 PM | 4:29 PM   | 130     | Steps 4.6 to 5.3: Login fix, ProtectedRoute, useFetch, Spinner/ErrorMessage, Dashboard list, ChecklistForm, create/delete/edit checklists; design research (dark supper club look, iPad layout, color per station) |
+| Mon Dec 7 | 9:34 AM | (running) |         | Step 5.3: edit a checklist |
 
 ## Totals
 
@@ -21,5 +22,5 @@ Work time on Check, Please!, in Eastern time. A session starts with my first mes
 | Thu Dec 3 | 97      |
 | Fri Dec 4 | 284     |
 | Sat Dec 5 | 208     |
-| Sun Dec 6 | 96      |
-| **Total** | **685** |
+| Sun Dec 6 | 226     |
+| **Total** | **815** |
