@@ -23,7 +23,6 @@ export default function Dashboard() {
     await apiFetch(`/checklists/${id}`, { method: "DELETE", token });
     reload();
   }
-  console.log("checklists data:", data); // TEMP: see what the API sent back
   if (loading) return <Spinner message="Loading checklists..." />;
   if (error) return <ErrorMessage message={error} />;
   const checklists = data ?? []; // Referred to recipe-discovery: ?? means "or empty list"

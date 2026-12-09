@@ -27,11 +27,21 @@ export default function TaskForm({ initial, onSave, buttonText = "Add task" }) {
       {error && <p className="error">{error}</p>}
       <label>
         Task
-        <input name="title" value={form.title} onChange={handleChange} required />
+        <input
+          name="title"
+          value={form.title}
+          onChange={handleChange}
+          required
+        />
       </label>
       <label>
         Station
-        <input name="station" value={form.station} onChange={handleChange} placeholder="Wait station" />
+        <input
+          name="station"
+          value={form.station}
+          onChange={handleChange}
+          placeholder="Wait station"
+        />
       </label>
       <button type="submit">{buttonText}</button>
     </form>

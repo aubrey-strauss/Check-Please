@@ -20,7 +20,6 @@ export default function ChecklistForm({
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
-    console.log("checklist form:", form); //TEMP
     try {
       await onSave(form); //New: parent page decides what saving means
       if (!initial) setForm(blank); //New: clear form after adding new one

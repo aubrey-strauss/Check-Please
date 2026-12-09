@@ -10,6 +10,8 @@ export default function useFetch(path) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  // New: changing this number makes the useEffect run again (a refetch)
+  const [reloadKey, setReloadKey] = useState(0);
 
   // Referred to recipe-discovery useFetch: almost line for line
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function useFetch(path) {
     return () => {
       ignore = true;
     }; // cleanup when the page goes away
-  }, [path, token]); // New: also re-run if the token changes
-
-  return { data, loading, error };
+  }, [path, token, reloadKey]); // New: reloadKey re-runs the fetch
+  // New: reload() lets a page ask for fresh data after a create or delete
+  return { data, loading, error, reload: () => setReloadKey((k) => k + 1) };
 }
