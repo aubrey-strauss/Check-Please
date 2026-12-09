@@ -94,3 +94,18 @@ li {
 .error {
   color: #ff8a80;
 }
+/* New: phones (600px wide or less) get less padding and full-width forms */
+@media (max-width: 600px) {
+  :root {
+    --space: 10px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  form {
+    max-width: 100%;
+  }
+  button {
+    width: 100%;
+  }
+}
