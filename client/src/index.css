@@ -1,4 +1,5 @@
-/* New: color and spacing variables (supper club look), change them anytime */
+/* New: load the supper club fonts from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap"); /* New: color and spacing variables (supper club look), change them anytime */
 :root {
   --bg: #0e0e0f;
   --surface: #17171a;
@@ -10,10 +11,31 @@
   font-family: system-ui, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 body {
   margin: 0;
+}
+
+/* New: fancy serif headings in gold, like the supper club sample */
+h1,
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: 2.4rem;
+}
+/* New: the app name in the navbar uses the same serif font */
+nav a:first-child {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  text-decoration: none;
 }
 
 /* New: keep content readable and centered with breathing room */
@@ -94,6 +116,25 @@ li {
 .error {
   color: #ff8a80;
 }
+
+/* New: small uppercase labels, like a printed menu */
+label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+/* New: thin gold edge on each card, gold border when hovered */
+li {
+  border-left: 3px solid var(--accent);
+}
+li:hover {
+  border-color: var(--accent);
+}
+/* New: buttons lighten a little on hover */
+button:hover {
+  filter: brightness(1.1);
+}
+
 /* New: phones (600px wide or less) get less padding and full-width forms */
 @media (max-width: 600px) {
   :root {
