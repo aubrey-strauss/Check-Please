@@ -4,8 +4,8 @@ A full-stack MERN app for restaurant sidework checklists. Staff sign up, log in,
 
 ## Live App
 
-- Frontend: (Render Static Site URL goes here)
-- Backend API: (Render Web Service URL goes here)
+- Frontend: https://check-please.onrender.com
+- Backend API: https://check-please-api.onrender.com/api (test route: https://check-please-api.onrender.com/api/test)
 
 The backend runs on Render's free tier, so the first request after a quiet period can take up to a minute while the server wakes up.
 
@@ -17,7 +17,9 @@ The backend runs on Render's free tier, so the first request after a quiet perio
 - Tasks are grouped by station on the checklist page.
 - Ownership checks on every route: another user's data returns 403 Forbidden.
 - Loading and error messages on every page that fetches data.
-- Dark theme that works on phones, tablets and desktops.
+- Dashboard board with Server, Bar and Host columns, each in its own color.
+- Finished tasks fade and are crossed out.
+- Dark "supper club" theme that works on phones, tablets and desktops.
 
 ## Tech Stack
 
