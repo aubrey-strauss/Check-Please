@@ -101,7 +101,9 @@ button {
 ul {
   list-style: none;
   padding: 0;
+  max-width: 420px;
 }
+
 li {
   display: flex;
   flex-wrap: wrap;
@@ -133,6 +135,67 @@ li:hover {
 /* New: buttons lighten a little on hover */
 button:hover {
   filter: brightness(1.1);
+}
+
+/* New: Delete sits at the far right as a quiet outline button */
+li button:last-child {
+  margin-left: auto;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* New: finished tasks fade out and get a line through them */
+li.done {
+  opacity: 0.55;
+  text-decoration: line-through;
+  border-left-color: var(--muted);
+}
+
+/* New: Dashboard board, one column per area like the iPad sample */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space);
+}
+.column {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--area);
+  border-radius: 10px;
+  padding: var(--space);
+}
+.column h2 {
+  color: var(--area);
+}
+.column ul {
+  max-width: none;
+}
+.column li {
+  background: var(--bg);
+  border-left-color: var(--area);
+}
+.shift,
+.empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+/* New: each area sets its own color, the rules above use it */
+.server {
+  --area: #c9a96e;
+}
+.bar {
+  --area: #b0566b;
+}
+.host {
+  --area: #7fa889;
+}
+
+/* New: tablets in portrait and phones stack the columns */
+@media (max-width: 800px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* New: phones (600px wide or less) get less padding and full-width forms */

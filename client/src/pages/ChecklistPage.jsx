@@ -109,7 +109,7 @@ export default function ChecklistPage() {
           <h2>{station}</h2>
           <ul>
             {stationTasks.map((t) => (
-              <li key={t._id}>
+              <li key={t._id} className={t.status === "Done" ? "done" : ""}>
                 {/* New: this task's form if it's the one being edited, else its normal row */}
                 {editingTaskId === t._id ? (
                   <TaskForm
